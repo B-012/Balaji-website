@@ -37,7 +37,7 @@ function loadSharedLayouts() {
   const footerEl = document.getElementById("footer-placeholder");
   const modalEl = document.getElementById("modal-placeholder");
 
-  const activePage = window.location.pathname.split("/").pop() || "index.html";
+  const activePage = (window.location.pathname.split("/").pop() || "").replace(/\.html$/, "") || "index";
 
   // INJECT TOP BAR
   if (topBarEl) {
@@ -63,37 +63,37 @@ function loadSharedLayouts() {
     headerEl.innerHTML = `
       <header id="main-header">
         <div class="container">
-          <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+          <a href="/" class="logo" style="display: flex; align-items: center; gap: 10px;">
             <img src="images/logo.png" alt="Balaji Travels Logo" style="height: 55px; width: auto; max-width: 200px; object-fit: contain;">
           </a>
           <nav>
             <ul class="nav-menu" id="nav-menu">
-              <li><a href="index.html" class="nav-link ${activePage === "index.html" ? "active" : ""}">Home</a></li>
-              <li><a href="about.html" class="nav-link ${activePage === "about.html" ? "active" : ""}">About Us</a></li>
+              <li><a href="/" class="nav-link ${activePage === "index" ? "active" : ""}">Home</a></li>
+              <li><a href="/about" class="nav-link ${activePage === "about" ? "active" : ""}">About Us</a></li>
               <li class="nav-item-dropdown">
-                <a href="services.html" class="nav-link ${activePage === "services.html" ? "active" : ""}">Services <i class="fas fa-chevron-down" style="font-size: 0.75rem; margin-left: 2px;"></i></a>
+                <a href="/services" class="nav-link ${activePage === "services" ? "active" : ""}">Services <i class="fas fa-chevron-down" style="font-size: 0.75rem; margin-left: 2px;"></i></a>
                 <div class="dropdown-menu">
-                  <a href="services.html" class="dropdown-item">All Services Grid</a>
-                  <a href="flights.html" class="dropdown-item">Flights Booking</a>
-                  <a href="hotels.html" class="dropdown-item">Hotel Reservations</a>
-                  <a href="trains.html" class="dropdown-item">IRCTC Rail Bookings</a>
-                  <a href="visa.html" class="dropdown-item">Visa Assistance</a>
-                  <a href="insurance.html" class="dropdown-item">Travel Insurance</a>
+                  <a href="/services" class="dropdown-item">All Services Grid</a>
+                  <a href="/flights" class="dropdown-item">Flights Booking</a>
+                  <a href="/hotels" class="dropdown-item">Hotel Reservations</a>
+                  <a href="/trains" class="dropdown-item">IRCTC Rail Bookings</a>
+                  <a href="/visa" class="dropdown-item">Visa Assistance</a>
+                  <a href="/insurance" class="dropdown-item">Travel Insurance</a>
                 </div>
               </li>
               <li class="nav-item-dropdown">
-                <a href="packages.html" class="nav-link ${activePage === "packages.html" ? "active" : ""}">Tour Packages <i class="fas fa-chevron-down" style="font-size: 0.75rem; margin-left: 2px;"></i></a>
+                <a href="/packages" class="nav-link ${activePage === "packages" ? "active" : ""}">Tour Packages <i class="fas fa-chevron-down" style="font-size: 0.75rem; margin-left: 2px;"></i></a>
                 <div class="dropdown-menu">
-                  <a href="packages.html" class="dropdown-item">All Holiday Deals</a>
-                  <a href="packages.html?filter=domestic" class="dropdown-item">Domestic Packages</a>
-                  <a href="packages.html?filter=international" class="dropdown-item">International Tours</a>
-                  <a href="packages.html?filter=religious" class="dropdown-item">Religious / Pilgrimages</a>
+                  <a href="/packages" class="dropdown-item">All Holiday Deals</a>
+                  <a href="/packages?filter=domestic" class="dropdown-item">Domestic Packages</a>
+                  <a href="/packages?filter=international" class="dropdown-item">International Tours</a>
+                  <a href="/packages?filter=religious" class="dropdown-item">Religious / Pilgrimages</a>
                 </div>
               </li>
-              <li><a href="gallery.html" class="nav-link ${activePage === "gallery.html" ? "active" : ""}">Gallery</a></li>
-              <li><a href="testimonials.html" class="nav-link ${activePage === "testimonials.html" ? "active" : ""}">Reviews</a></li>
-              <li><a href="blog.html" class="nav-link ${activePage === "blog.html" ? "active" : ""}">Blog</a></li>
-              <li><a href="contact.html" class="nav-link ${activePage === "contact.html" ? "active" : ""}">Contact</a></li>
+              <li><a href="/gallery" class="nav-link ${activePage === "gallery" ? "active" : ""}">Gallery</a></li>
+              <li><a href="/testimonials" class="nav-link ${activePage === "testimonials" ? "active" : ""}">Reviews</a></li>
+              <li><a href="/blog" class="nav-link ${activePage === "blog" ? "active" : ""}">Blog</a></li>
+              <li><a href="/contact" class="nav-link ${activePage === "contact" ? "active" : ""}">Contact</a></li>
               <li><button class="btn btn-accent btn-sm" onclick="openBookingModal()" style="margin-left: 10px; font-weight: 700; border-radius: 50px; box-shadow: var(--shadow-sm);"><i class="fas fa-plane-departure"></i> Book Now</button></li>
             </ul>
           </nav>
@@ -133,7 +133,7 @@ function loadSharedLayouts() {
         <div class="container">
           <div class="footer-grid">
             <div class="footer-col footer-about">
-              <a href="index.html" class="logo" style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+              <a href="/" class="logo" style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
                 <img src="images/logo.png" alt="Balaji Travels Logo" style="height: 55px; width: auto; max-width: 200px; object-fit: contain;">
               </a>
               <p>Your Journey, Our Passion — Explore the World with Balaji Travels. The most trusted premium tour operator and booking assistant based in Kolkata, West Bengal.</p>
@@ -153,24 +153,24 @@ function loadSharedLayouts() {
             <div class="footer-col">
               <h3>Quick Links</h3>
               <ul class="footer-links">
-                <li><a href="index.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Home</a></li>
-                <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> About Us</a></li>
-                <li><a href="services.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Our Services</a></li>
-                <li><a href="packages.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Tour Packages</a></li>
-                <li><a href="blog.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Travel Blog</a></li>
-                <li><a href="contact.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Contact Us</a></li>
+                <li><a href="/"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Home</a></li>
+                <li><a href="/about"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> About Us</a></li>
+                <li><a href="/services"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Our Services</a></li>
+                <li><a href="/packages"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Tour Packages</a></li>
+                <li><a href="/blog"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Travel Blog</a></li>
+                <li><a href="/contact"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Contact Us</a></li>
               </ul>
             </div>
             
             <div class="footer-col">
               <h3>Our Services</h3>
               <ul class="footer-links">
-                <li><a href="flights.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Flight Bookings</a></li>
-                <li><a href="hotels.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Hotel Reservations</a></li>
-                <li><a href="trains.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> IRCTC Train Tickets</a></li>
-                <li><a href="visa.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Visa Services</a></li>
-                <li><a href="insurance.html"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Travel Insurance</a></li>
-                <li><a href="packages.html?filter=religious"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Chardham pilgrimage</a></li>
+                <li><a href="/flights"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Flight Bookings</a></li>
+                <li><a href="/hotels"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Hotel Reservations</a></li>
+                <li><a href="/trains"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> IRCTC Train Tickets</a></li>
+                <li><a href="/visa"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Visa Services</a></li>
+                <li><a href="/insurance"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Travel Insurance</a></li>
+                <li><a href="/packages?filter=religious"><i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i> Chardham Pilgrimage</a></li>
               </ul>
             </div>
             
@@ -196,8 +196,8 @@ function loadSharedLayouts() {
           <div class="footer-bottom">
             <p>&copy; 2026 Balaji Travels. All Rights Reserved. Built with ❤️ made by Sakshi Joshi</p>
             <div class="footer-bottom-links">
-              <a href="privacy.html">Privacy Policy</a>
-              <a href="terms.html">Terms & Conditions</a>
+              <a href="/privacy">Privacy Policy</a>
+              <a href="/terms">Terms & Conditions</a>
             </div>
           </div>
         </div>

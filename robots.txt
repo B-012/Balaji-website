@@ -1,9 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /privacy
-Disallow: /terms
-Disallow: /privacy.html
-Disallow: /terms.html
 
 # Social Media Crawlers
 User-agent: facebookexternalhit

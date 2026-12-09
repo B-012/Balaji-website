@@ -130,3 +130,49 @@ WhatsApp is the highest-converting sales channel for Kolkata travelers.
 | **WhatsApp Marketing Tool** | ₹1,000 – ₹2,000 | Broadcast automation & auto-replies |
 | **Total Estimated Investment** | **₹31,000 – ₹52,000** | **₹3.5L – ₹8.5L in booking revenue** |
 
+---
+
+## 8. Google Business Profile (Local SEO) Execution Kit
+
+To rank #1 in the **Google Map Pack** for Kolkata searches (`travel agency near me`, `tatkal agent kolkata`, `flight booking agent kolkata`, `tour operator crooked lane`), update both Google Business Profiles (**12 Crooked Lane** & **8A SPM Road**):
+
+1. **Primary & Secondary Categories:**
+   - Primary: `Travel agency`
+   - Secondary: `Airline ticket agency`, `Tour operator`, `Train ticket agency`, `Visa and passport office`, `Hotel booking agency`
+2. **Services List (Add All 6 with Descriptions):**
+   - Domestic & International Flight Bookings (IATA Accredited, Corporate GST & Group Fares)
+   - IRCTC Train & Tatkal Ticket Desk (Howrah HWH, Sealdah SDAH, Kolkata KOAA, Shalimar SHM)
+   - 5★, 3★, 2★ Hotels, Luxury Desert Tents & Adventure Camps
+   - Domestic & International Holiday Tour Packages (50+ Destinations)
+   - Ocean & River Cruise Bookings (Cordelia, Singapore, Nile)
+   - Tourist & Business Visa Assistance + Travel Insurance
+3. **Weekly Google Business Profile Updates (Post 2x/Week):**
+   - **Post Template (Flights):** *"Flying out of Kolkata (CCU) this month? Unlock IATA agency coupon fares & corporate GST flight tickets to Delhi, Mumbai, Bengaluru, Dubai & Bangkok. Call +91 89108 29412 or visit 12 Crooked Lane!"*
+   - **Post Template (Rail/Tatkal):** *"Need urgent train tickets from Howrah or Sealdah? Our IRCTC desk handles Vande Bharat, Rajdhani, Puri, NJP/Darjeeling & Tatkal bookings (10 AM AC / 11 AM Non-AC). WhatsApp +91 89108 29412!"*
+4. **NAP Consistency (Name, Address, Phone):**
+   - Ensure **Justdial, Sulekha, IndiaMART, TripAdvisor, Facebook, Instagram, and Google** use the exact same formatting:
+     - `Balaji Travels` | `12, Crooked Lane, Kolkata, West Bengal 700069` | `+91 89108 29412`
+
+---
+
+## 9. Ready-to-Post SMM Templates & Search Indexing Checklist
+
+### Ready-to-Post Social Captions
+- **Instagram / Facebook (Flights):**
+  > ✈️ Stop overpaying on flight portals! Book domestic & international flights from Kolkata (CCU) with **IATA-accredited Balaji Travels** — get agency coupon fares, corporate GST invoices & 10+ group rates.
+  > 📲 WhatsApp **+91 89108 29412** | 🔗 `balaji-website-zeta.vercel.app/flights`
+  > `#KolkataFlights #CheapFlightsKolkata #BalajiTravels #AirIndia #IndiGo #KolkataTravelAgent`
+- **Instagram / Facebook (Trains & Tatkal):**
+  > 🚆 Planning a trip to Darjeeling (NJP), Puri, Delhi, Varanasi or Haridwar from Howrah or Sealdah? Let Kolkata's trusted IRCTC rail desk handle your train & Tatkal bookings + Train & Hotel combos!
+  > 📲 WhatsApp **+91 89108 29412** | 🔗 `balaji-website-zeta.vercel.app/trains`
+  > `#IRCTCKolkata #TatkalBooking #HowrahStation #Sealdah #VandeBharat #BalajiTravelsKolkata`
+- **LinkedIn (Corporate Travel):**
+  > Looking for a reliable corporate travel partner in Kolkata? Balaji Travels provides 100% GST-compliant flight invoices, flexible rescheduling, and hotel & group ticketing for SMEs and enterprises. Connect with our corporate desk: `balaji-website-zeta.vercel.app/flights`
+
+### Post-Deploy SEO & Tracking Checklist
+1. **Google Search Console:** Submit `https://balaji-website-zeta.vercel.app/sitemap.xml` and request indexing for `/`, `/flights`, `/trains`, `/hotels`, `/packages`, and `/services`.
+2. **Bing Webmaster Tools:** Import from Google Search Console so Bing, Yahoo, and DuckDuckGo index all 13 pages.
+3. **Meta Pixel ID:** Replace placeholder `123456789012345` in the HTML `<head>` with your live Meta Business Manager Pixel ID before running paid Instagram/Facebook ads.
+4. **Social Preview Verification:** Test `/`, `/flights`, `/trains`, `/hotels`, and `/packages` in Facebook Sharing Debugger and LinkedIn Post Inspector to refresh cached OG cards.
+
+
