@@ -182,7 +182,11 @@
   
 
   <!-- FontAwesome for Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
   
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/style.min.css">
@@ -192,7 +196,7 @@
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     /* Premium Homepage UI Overhaul */
     .hero-content h1 {
@@ -705,9 +709,23 @@ alt="Balaji Travels Meta Pixel" /></noscript>
   <section class="hero" style="padding: 0;">
     <!-- Background Video (Placeholder generic travel video) -->
     <!-- Replace the src URL below with your own custom video file if you have one containing Air India, Vistara, IndiGo, and Europe rail. For example: src="images/branded-travel-video.mp4" -->
-    <video autoplay loop muted playsinline class="hero-video">
-      <source src="images/hero-bg.mp4" type="video/mp4">
+    <video autoplay loop muted playsinline preload="none" poster="images/packages/kashmir.webp" class="hero-video" id="hero-bg-video">
+      <source data-src="images/hero-bg.mp4" type="video/mp4">
     </video>
+    <script>
+      window.addEventListener('load', function () {
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (window.innerWidth >= 768 && !(conn && conn.saveData)) {
+          var v = document.getElementById('hero-bg-video');
+          var s = v && v.querySelector('source[data-src]');
+          if (v && s) {
+            s.src = s.getAttribute('data-src');
+            v.load();
+            v.play().catch(function () {});
+          }
+        }
+      });
+    </script>
     
     <!-- Dark overlay to ensure text readability over video -->
     <div class="video-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 31, 68, 0.65); z-index: 1;"></div>

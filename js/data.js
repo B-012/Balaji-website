@@ -443,7 +443,7 @@ const travelData = {
       price: 29999,
       category: "domestic",
       type: "Cruise Bookings / Luxury",
-      image: "images/blog/blog-cruise.png",
+      image: "images/blog/blog-cruise.webp",
       inclusions: ["Ocean View Cabin", "All Meals & Fine Dining", "Broadway Shows & Entertainment", "Casino & Pool Access", "Port Taxes Included"],
       description: "Sail India's premier luxury liner across Mumbai, Goa, and Lakshadweep. Enjoy oceanfront sunsets, 5-star hospitality, Broadway-style entertainment, and gaming lounges.",
       highlights: "Ocean View Stateroom • Gourmet Dining & Casino • Live Entertainment & Pool"
