@@ -655,10 +655,28 @@ function buildBalajiWhatsAppUrl(message) {
   return `https://wa.me/918910829412?text=${encodeURIComponent(message)}`;
 }
 
-function openBalajiWhatsApp(message) {
+function sendAgentNtfy(title, message) {
+  try {
+    fetch('https://ntfy.sh/', {
+      method: 'POST',
+      body: JSON.stringify({
+        topic: typeof NTFY_TOPIC !== 'undefined' ? NTFY_TOPIC : 'balaji-travels-leads-2026',
+        title: title,
+        message: message,
+        tags: ['bell', 'speech_balloon'],
+        priority: 4
+      })
+    }).catch(err => console.error('Ntfy Error:', err));
+  } catch (err) {
+    console.error('Ntfy Sync Error:', err);
+  }
+}
+
+function openBalajiWhatsApp(message, ntfyTitle) {
   if (typeof trackSocialConversion === 'function') {
     trackSocialConversion('Contact', { method: 'WhatsApp', source: 'AI_Assistant' });
   }
+  sendAgentNtfy(ntfyTitle || 'Balaji AI Assistant -> WhatsApp', message);
   window.open(buildBalajiWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
 }
 
@@ -765,7 +783,7 @@ function processChatResponse(text) {
         const topicText = agentState.topic ? ` Enquiry: ${agentState.topic}.` : '';
         const waMsg = `Hi Balaji Travels, I am ${agentState.name || 'a traveler'} (+91 ${phoneDigits}).${topicText} Please share details and best rates.`;
         const waUrl = buildBalajiWhatsAppUrl(waMsg);
-        openBalajiWhatsApp(waMsg);
+        openBalajiWhatsApp(waMsg, `AI Assistant Lead - ${agentState.name || 'Traveler'}`);
         appendAgentMessage(
           `Dhanyabaad! 🙏 Connecting you with our Kolkata travel desk on WhatsApp now.<br><br>` +
           `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="if(typeof trackSocialConversion==='function')trackSocialConversion('Contact',{method:'WhatsApp',source:'AI_Assistant_Link'})" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;"><i class="fab fa-whatsapp"></i> Open WhatsApp Chat</a>`
