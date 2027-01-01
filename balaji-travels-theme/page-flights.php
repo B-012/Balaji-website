@@ -292,6 +292,12 @@ get_header(); ?>
                     <div style="font-weight: 700; color: var(--text-dark); font-size: 1rem;">${f.arr}</div>
                     <small style="color: var(--text-muted);">${destCode}</small>
                   </div>
+                  
+                  <div>
+                    <button class="btn btn-accent btn-sm" onclick="openBookingModal('Flight ${f.code} (${f.carrier}) to ${destCode} on ${depDate}')" style="border-radius: 4px; padding: 10px 20px;">
+                      Book Ticket Assistance
+                    </button>
+                  </div>
                 </div>
               `).join('')}
             </div>
