@@ -627,7 +627,7 @@ function initWhatsAppWidget() {
             <button class="agent-prompt-btn" onclick="handleAgentPrompt('train')">🚂 IRCTC Rail</button>
             <button class="agent-prompt-btn" onclick="handleAgentPrompt('hotel')">🏨 Luxury Hotels</button>
             <button class="agent-prompt-btn" onclick="handleAgentPrompt('chardham')">🕉️ Chardham Yatra</button>
-            <button class="agent-prompt-btn" onclick="handleAgentPrompt('call')">💬 Request Call</button>
+            <button class="agent-prompt-btn" onclick="openBalajiWhatsApp('Hi Balaji Travels, I am chatting with Balaji AI Assistant and would like to enquire about travel bookings.')" style="background:#e8f8ee; color:#128c7e; border-color:#25d366;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</button>
           </div>
           
           <!-- Message Input Bar -->
@@ -647,8 +647,20 @@ let agentState = {
   name: '',
   phone: '',
   destination: '',
+  topic: '',
   isTyping: false
 };
+
+function buildBalajiWhatsAppUrl(message) {
+  return `https://wa.me/918910829412?text=${encodeURIComponent(message)}`;
+}
+
+function openBalajiWhatsApp(message) {
+  if (typeof trackSocialConversion === 'function') {
+    trackSocialConversion('Contact', { method: 'WhatsApp', source: 'AI_Assistant' });
+  }
+  window.open(buildBalajiWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+}
 
 function toggleWhatsAppDrawer() {
   const drawer = document.getElementById("whatsapp-drawer");
@@ -750,9 +762,16 @@ function processChatResponse(text) {
       if (phoneDigits.length >= 10) {
         agentState.phone = phoneDigits;
         agentState.step = 'completed';
-        appendAgentMessage(`Dhanyabaad! 🙏 I have securely registered your contact number: <strong>+91 ${phoneDigits}</strong>.<br><br>Our Kolkata-based expert will call you or message you over WhatsApp within <strong>10 minutes</strong> with plans.<br><strong style="color: var(--primary-color);">Apna Sapna, Hamari Zimmedari!</strong>`);
+        const topicText = agentState.topic ? ` Enquiry: ${agentState.topic}.` : '';
+        const waMsg = `Hi Balaji Travels, I am ${agentState.name || 'a traveler'} (+91 ${phoneDigits}).${topicText} Please share details and best rates.`;
+        const waUrl = buildBalajiWhatsAppUrl(waMsg);
+        openBalajiWhatsApp(waMsg);
+        appendAgentMessage(
+          `Dhanyabaad! 🙏 Connecting you with our Kolkata travel desk on WhatsApp now.<br><br>` +
+          `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="if(typeof trackSocialConversion==='function')trackSocialConversion('Contact',{method:'WhatsApp',source:'AI_Assistant_Link'})" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none;"><i class="fab fa-whatsapp"></i> Open WhatsApp Chat</a>`
+        );
       } else {
-        appendAgentMessage("That doesn't look like a complete 10-digit mobile number. Please type your active 10-digit number so we can reach you:");
+        appendAgentMessage("That doesn't look like a complete 10-digit mobile number. Please type your active 10-digit number so we can connect you on WhatsApp:");
       }
       return;
     }
@@ -760,7 +779,7 @@ function processChatResponse(text) {
     if (agentState.step === 'collect_name') {
       agentState.name = text;
       agentState.step = 'collect_phone';
-      appendAgentMessage(`Nice to meet you, ${text}! Please provide your **10-digit Mobile / WhatsApp Number** so our expert can share schedules and custom pricing directly:`);
+      appendAgentMessage(`Nice to meet you, <strong>${text}</strong>! Please provide your <strong>10-digit Mobile / WhatsApp Number</strong> to connect directly with our travel expert on WhatsApp:`);
       return;
     }
 
@@ -801,8 +820,14 @@ function processChatResponse(text) {
       ]);
     } else {
       // Catch-all lead capture triggers
+      agentState.topic = text;
       agentState.step = 'collect_name';
-      appendAgentMessage("I'd love to help you plan that perfectly! Let's connect you with one of our human travel planners in Kolkata.<br><br>First, what is your **Full Name**?");
+      const waDirectUrl = buildBalajiWhatsAppUrl(`Hi Balaji Travels, I have an enquiry from Balaji AI Assistant: ${text}`);
+      appendAgentMessage(
+        `I'd love to help you with that! Let's connect you with our Kolkata travel desk on WhatsApp.<br><br>` +
+        `Reply with your <strong>Full Name</strong>, or click below to chat directly:<br>` +
+        `<a href="${waDirectUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#25d366;color:#fff;padding:7px 12px;border-radius:6px;font-size:0.82rem;font-weight:700;text-decoration:none;"><i class="fab fa-whatsapp"></i> Connect on WhatsApp Now</a>`
+      );
     }
   }, 1000);
 }
@@ -876,11 +901,17 @@ function handleAgentPrompt(action) {
         { text: "Talk to Yatra Planner", action: "call" }
       ]);
     } else if (action === 'call' || action === 'chardham_plan' || action === 'flight_delhi' || action === 'flight_bkk' || action === 'flight_dxb' || action === 'train_delhi' || action === 'train_njp' || action === 'train_haridwar' || action === 'hotel_goa' || action === 'hotel_darj' || action === 'hotel_maldives') {
-      // Transition to Lead Collection
+      // Transition to Lead Collection & WhatsApp Handoff
+      agentState.topic = prompts[action] || action;
       agentState.step = 'collect_name';
-      appendAgentMessage("Splendid choice! Let's get our Kolkata travel expert to share customized pricing, itineraries, and airline slot seats directly with you.<br><br>First, what is your **Full Name**?");
+      const waDirectUrl = buildBalajiWhatsAppUrl(`Hi Balaji Travels, I am enquiring via Balaji AI Assistant about: ${agentState.topic}`);
+      appendAgentMessage(
+        `Splendid choice! Let's connect you with our Kolkata travel expert on WhatsApp for <strong>${agentState.topic}</strong>.<br><br>` +
+        `First, what is your <strong>Full Name</strong>? (Or jump straight to WhatsApp below)<br>` +
+        `<a href="${waDirectUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#25d366;color:#fff;padding:7px 12px;border-radius:6px;font-size:0.82rem;font-weight:700;text-decoration:none;"><i class="fab fa-whatsapp"></i> Connect on WhatsApp Now</a>`
+      );
     } else if (action === 'restart') {
-      agentState = { step: 'start', name: '', phone: '', destination: '', isTyping: false };
+      agentState = { step: 'start', name: '', phone: '', destination: '', topic: '', isTyping: false };
       appendAgentMessage("Namaste! 🙏 Conversation reset successfully. I am ready for any booking enquiry. What travel service are you planning today?");
       resetPrompts([
         { text: "✈️ Flight Sectors", action: "flight" },
