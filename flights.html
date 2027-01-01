@@ -817,12 +817,6 @@ alt="Balaji Travels Meta Pixel" /></noscript>
                     <div style="font-weight: 700; color: var(--text-dark); font-size: 1rem;">${f.arr}</div>
                     <small style="color: var(--text-muted);">${destCode}</small>
                   </div>
-                  
-                  <div style="text-align: right; min-width: 120px;">
-                    <div style="font-size: 1.3rem; font-weight: 800; color: var(--primary-color);">₹${f.price.toLocaleString('en-IN')}</div>
-                    <small style="color: var(--text-muted); display: block; margin-bottom: 5px;">Agency Slashed Fares</small>
-                    <button class="btn btn-accent btn-sm" onclick="openBookingModal('Flight ${f.code} (${f.carrier}) to ${destCode} on ${depDate} - ₹${f.price}')" style="width: 100%; border-radius: 4px;">Book Seat</button>
-                  </div>
                 </div>
               `).join('')}
             </div>
