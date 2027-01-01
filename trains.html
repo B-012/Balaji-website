@@ -944,28 +944,8 @@ alt="Balaji Travels Meta Pixel" /></noscript>
                     </div>
                   </div>
                   
-                  <!-- Bottom Row: Classes and Availability blocks -->
-                  <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 5px; background: var(--white); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                      ${t.classes.map(c => {
-                        const isWL = c.seats.startsWith("WL");
-                        const statusColor = isWL ? "#e67e22" : "#27ae60";
-                        const bgColor = isWL ? "rgba(230, 126, 34, 0.05)" : "rgba(39, 174, 96, 0.05)";
-                        return `
-                          <div style="border: 1px solid ${statusColor}; background: ${bgColor}; border-radius: 6px; padding: 8px 12px; min-width: 110px; cursor: pointer; transition: all 0.2s;" 
-                               onclick="openBookingModal('Train ${t.number} - ${t.name} (Class: ${c.name}) from ${originCode} to ${destCode} on ${travelDate} - Fare: ₹${c.price}')">
-                            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; color: var(--primary-color);">
-                              <span>Class: ${c.name}</span>
-                              <span style="color: ${statusColor};">₹${c.price}</span>
-                            </div>
-                            <div style="font-size: 0.75rem; color: ${statusColor}; font-weight: 600; margin-top: 4px;">
-                              ${c.seats}
-                            </div>
-                          </div>
-                        `;
-                      }).join('')}
-                    </div>
-                    
+                  <!-- Bottom Row: Action Button -->
+                  <div style="display: flex; justify-content: flex-end; align-items: center; margin-top: 5px;">
                     <button class="btn btn-accent btn-sm" onclick="openBookingModal('Train ${t.number} - ${t.name} from ${originCode} to ${destCode} on ${travelDate}')" style="border-radius: 4px; padding: 10px 20px;">
                       Book Ticket Assistance
                     </button>
