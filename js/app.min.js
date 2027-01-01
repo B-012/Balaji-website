@@ -577,9 +577,14 @@ function initWhatsAppWidget() {
   document.head.appendChild(chatbotStyle);
 
   container.innerHTML = `
-    <!-- Floating Call Button (Mobile Only) -->
-    <a href="tel:+919339288770" class="btn-floating floating-call" aria-label="Call Balaji Travels Support">
+    <!-- Floating Call Button -->
+    <a href="tel:+919339288770" class="btn-floating floating-call" aria-label="Call Balaji Travels Support" onclick="trackSocialConversion('Contact', {method: 'Phone', source: 'FloatingButton'})">
       <i class="fas fa-phone-alt"></i>
+    </a>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/918910829412?text=Hi%20Balaji%20Travels,%20I%20would%20like%20to%20enquire%20about%20a%20trip." target="_blank" rel="noopener noreferrer" class="btn-floating floating-whatsapp" aria-label="Chat on WhatsApp" onclick="trackSocialConversion('Contact', {method: 'WhatsApp', source: 'FloatingButton'})" style="background-color: #25d366; color: #fff; font-size: 1.7rem; text-decoration: none;">
+      <i class="fab fa-whatsapp"></i>
     </a>
     
     <!-- Floating AI Assistant / Chat Widget -->
